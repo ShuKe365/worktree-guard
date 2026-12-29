@@ -1,0 +1,11 @@
+---
+description: 编辑仓库代码前必须在 worktree 中工作，主工作区只读
+alwaysApply: true
+---
+
+适用范围：Git 仓库内的文件。仓库外的配置文件（如 ~/.cursor/、~/.grok/）不受限制。
+
+1. 主工作区只读：不要在 Git 主工作区新增、修改或删除文件，也不要用 Shell 命令绕过。
+2. 编辑仓库文件前（或被门禁拦下时），运行插件提供的 ensure-worktree.sh（门禁拒绝消息里会给出精确路径；也可直接执行 ~/.cursor/plugins/local/worktree-guard/scripts/ensure-worktree.sh <仓库路径>），拿到返回的 worktree 路径后全程在该路径下读写。
+3. 当脚本返回「存在重启前未提交的残留 worktree」或「同步存在合并冲突」时，把脚本输出的摘要转给用户决定（接管 --takeover <path> 或新建 --force-new / 解决冲突），不要强行覆盖未提交代码。
+4. 提交代码前，按 worktree-commit Skill 先整理提交范围和提交信息并请用户确认，确认后只用 commit-worktree.sh 同步远程主分支并提交，不要直接执行 git commit。

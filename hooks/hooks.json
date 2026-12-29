@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "/bin/sh ./scripts/check-worktree.sh",
+        "matcher": "Write|write|Edit|StrReplace|MultiEdit|Delete|EditNotebook|ApplyPatch|Shell",
+        "timeout": 5
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "/bin/sh ./scripts/cleanup-worktree-lock.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}

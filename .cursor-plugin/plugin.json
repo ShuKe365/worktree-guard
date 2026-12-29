@@ -1,0 +1,9 @@
+{
+  "name": "worktree-guard",
+  "displayName": "Worktree Guard",
+  "version": "0.1.0",
+  "description": "Enforce editing Git repositories inside managed worktrees and block direct writes to the main worktree.",
+  "author": {
+    "name": "ShuKe365"
+  }
+}
