@@ -26,7 +26,11 @@ slurp() {
     if [ "$_first" = 1 ]; then SLURP=$_ln; _first=0; else SLURP=$SLURP$NL$_ln; fi
   done <"$1"; }
 app_pid() {
-  APP_PID=$(pgrep -x "Grok Build" 2>/dev/null | head -n 1)
+  APP_PID=$({
+    pgrep -f '^/(.*/)?Grok Build\.app/Contents/MacOS/(Cursor|Grok Build)( |$)' ||
+    pgrep -x "Grok Build" ||
+    pgrep -x "Cursor"
+  } 2>/dev/null | head -n 1)
   digits "$APP_PID" || APP_PID=0; }
 json_esc() {
   JE=$1
